@@ -1,15 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  AudioLines,
-  Search,
-  Menu,
-  VolumeX,
-  X,
-  ArrowUpRight,
-  Accessibility,
-} from "lucide-react";
+import { Search, Menu, X, ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useAmbientAudio } from "../hooks/useAmbientAudio";
 import { useExperience } from "../hooks/useExperience";
 import { primaryNavigation, extraNavigation } from "../data/navigation";
 export function Brand() {
@@ -27,8 +18,7 @@ export function Navigation({ onSearch }: { onSearch: () => void }) {
   const [active, setActive] = useState("overview");
   const menuToggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
-  const { enabled, available, toggle } = useAmbientAudio();
-  const { reduced, manualReduced, toggleMotion } = useExperience();
+  const { reduced } = useExperience();
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -141,38 +131,6 @@ export function Navigation({ onSearch }: { onSearch: () => void }) {
           title="Search the universe (⌘/Ctrl K)"
         >
           <Search size={17} />
-        </button>
-        <button
-          className="motion-toggle"
-          onClick={toggleMotion}
-          aria-pressed={manualReduced}
-          aria-label={
-            manualReduced ? "Use device motion preference" : "Reduce motion"
-          }
-          title={
-            manualReduced
-              ? "Reduced motion is on. Use device preference."
-              : "Reduce motion"
-          }
-        >
-          <Accessibility size={17} />
-        </button>
-        <button
-          className={`sound-toggle ${enabled ? "is-playing" : ""}`}
-          onClick={() => void toggle()}
-          aria-label={
-            enabled ? "Turn ambient sound off" : "Turn ambient sound on"
-          }
-          aria-pressed={enabled}
-          disabled={!available}
-          title={
-            enabled
-              ? "Sound on · mute"
-              : "Sound off · enable original ambient audio"
-          }
-        >
-          {enabled ? <AudioLines size={17} /> : <VolumeX size={17} />}
-          <span>{enabled ? "ON" : "OFF"}</span>
         </button>
         <button
           ref={menuToggle}

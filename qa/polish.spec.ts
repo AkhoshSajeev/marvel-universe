@@ -38,37 +38,15 @@ test("floating navigation exposes eight chapters, shrinks, and isolates the mobi
   }
 });
 
-test("motion preference persists, respects OS settings, and sound starts off", async ({
+test("sound and floating accessibility controls are removed while system motion preference is respected", async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
-  await expect(
-    page.getByRole("button", { name: "Turn ambient sound on" }),
-  ).toHaveAttribute("aria-pressed", "false");
-  await page
-    .getByRole("button", { name: "Reduce motion", exact: true })
-    .click();
+  await expect(page.locator(".floating-nav .sound-toggle")).toHaveCount(0);
+  await expect(page.locator(".floating-nav .motion-toggle")).toHaveCount(0);
   await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
   await expect(page.locator(".ambient-canvas")).not.toBeVisible();
-  await page.reload();
-  await expect(
-    page.getByRole("button", { name: "Use device motion preference" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  await page
-    .getByRole("button", { name: "Use device motion preference" })
-    .click();
-  await expect(page.locator("html")).toHaveAttribute("data-motion", "full");
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced");
-  await page.getByRole("button", { name: "Turn ambient sound on" }).click();
-  await expect(
-    page.getByRole("button", { name: "Turn ambient sound off" }),
-  ).toHaveAttribute("aria-pressed", "true");
-  await page.reload();
-  await expect(
-    page.getByRole("button", { name: "Turn ambient sound on" }),
-  ).toHaveAttribute("aria-pressed", "false");
 });
 
 test("constrained devices automatically simplify animation", async ({
